@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 English - KANZ-UL-ILM Digital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#001638">
+</head>
+<body>
+
+<header>
+<h1>Class 9 - English</h1>
+<p>Notes | Videos | MCQs | <span class="urdu">انگریزی</span></p>
+</header>
+
+<section style="padding:8px 15px;">
+<div class="lessonbox">
+<h2 id="title"></h2>
+<div id="exercise"></div>
+<p style="text-align:center;">
+<a class="smallbtn" id="lessonBtn" href="#">Lesson</a>
+<a class="smallbtn" id="mcqBtn" href="#">MCQs Test</a>
+</p>
+</div>
+</section>
+
+<a class="btn" href="english9.html">← Back to English</a>
+<script>document.addEventListener('contextmenu',e=>e.preventDefault());</script>
+<script src="data/english9.js"></script>
+<script>
+const unit = new URLSearchParams(location.search).get('unit') || 1;
+const d = ENGLISH9[unit] || ENGLISH9[1];
+document.getElementById('title').innerText = 'Unit ' + unit + ' - Exercise';
+document.getElementById('exercise').innerHTML = d.exercise.length ?
+  d.exercise.map((q,i) => '<p><b>Q' + (i+1) + ':</b> ' + q[0] + '</p><p><b>Ans:</b> ' + q[1] + '</p>').join('') :
+  '<p>Exercise material will be uploaded soon.</p>';
+document.getElementById('lessonBtn').href = 'lesson.html?unit=' + unit;
+document.getElementById('mcqBtn').href = 'mcqs.html?unit=' + unit;
+</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 English - KANZ-UL-ILM Digital</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#001638">
+</head>
+<body>
+
+<header>
+<h1>Class 9 - English</h1>
+<p>Notes | Videos | MCQs | <span class="urdu">انگریزی</span></p>
+</header>
+
+<section style="padding:8px 15px;">
+<div class="lessonbox">
+<h2 id="title"></h2>
+<div id="mcqs"></div>
+<p style="text-align:center;"><button class="smallbtn" onclick="check()">Check Result</button></p>
+<h3 id="result" style="text-align:center;"></h3>
+</div>
+</section>
+
+<a class="btn" href="english9.html">← Back to English</a>
+<script>document.addEventListener('contextmenu',e=>e.preventDefault());</script>
+
+<script src="data/english9.js"></script>
+<script>
+const unit = new URLSearchParams(location.search).get('unit') || 1;
+const d = ENGLISH9[unit] || ENGLISH9[1];
+document.getElementById('title').innerText = 'Unit ' + unit + ' - MCQs Test';
+document.getElementById('mcqs').innerHTML = d.mcqs.length ?
+  d.mcqs.map((m,i) =>
+    '<p><b>Q' + (i+1) + '. ' + m[0] + '</b></p>' +
+    m[1].map((opt,j) => {
+      const text = /[\u0600-\u06FF]/.test(opt) ? '<span class="urdu">' + opt + '</span>' : opt;
+      return '<label><input type="radio" name="q' + i + '" value="' + (j === m[2] ? 1 : 0) + '"> ' + text + '</label>';
+    }).join('')
+  ).join('') :
+  '<p>MCQs will be uploaded soon.</p>';
+function check(){
+  let s = 0;
+  document.querySelectorAll('input:checked').forEach(a => s += Number(a.value));
+  document.getElementById('result').innerText = 'Your Score: ' + s + ' / ' + d.mcqs.length;
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>

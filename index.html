@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANZ-UL-ILM Digital</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#001638">
+<link href="https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="KANZ-UL-ILM Digital Logo">
+  <h1>KANZ-UL-ILM Digital</h1>
+  <p>Classes 5 to 12 | Notes, Videos, MCQs & Live Classes</p>
+  <p class="urdu" style="font-size:24px;color:#f2c94c">جماعت پنجم تا بارہویں | نوٹس، ویڈیوز، معروضی سوالات اور لائیو کلاسز</p>
+  <a class="btn" href="#">Admission Open</a>
+</header>
+<section style="padding:30px 15px">
+  <h2 style="color:#0a1f44">Select Your Class</h2>
+<h2 class="urdu" style="color:#0a1f44;font-size:32px;margin-top:-10px">اپنی جماعت منتخب کریں</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:800px;margin:auto">
+ <a class="btn" href="class5.html">Class 5<br><span class="urdu">جماعت پنجم</span></a>
+<a class="btn" href="class6.html">Class 6<br><span class="urdu">جماعت ششم</span></a>
+<a class="btn" href="class7.html">Class 7<br><span class="urdu">جماعت ہفتم</span></a>
+<a class="btn" href="class8.html">Class 8<br><span class="urdu">جماعت ہشتم</span></a>
+<a class="btn" href="class9.html">Class 9<br><span class="urdu">جماعت نہم</span></a>
+<a class="btn" href="class10.html">Class 10<br><span class="urdu">جماعت دہم</span></a>
+<a class="btn" href="class11.html">Class 11<br><span class="urdu">جماعت گیارہویں</span></a>
+<a class="btn" href="class12.html">Class 12<br><span class="urdu">جماعت بارہویں</span></a>
+  </div>
+</section>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
