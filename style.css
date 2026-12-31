@@ -1,3 +1,8 @@
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');
+  font-display: swap;
+}
 @import url('https://cdn.jsdelivr.net/gh/nafees-ahmed-chaudhry/jameel-noori-nastaleeq@master/font.css');
 body{font-family:Arial,sans-serif;margin:0;text-align:center;background:#f5f7fb}
   header{background:#0a1f44;color:white;padding:25px 15px}
@@ -5,7 +10,10 @@ body{font-family:Arial,sans-serif;margin:0;text-align:center;background:#f5f7fb}
   h1{margin:10px 0 5px;color:#f2c94c}
   p{margin:5px 0}
   .btn{display:inline-block;background:#f2c94c;color:#0a1f44;padding:12px 28px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px}
-    .urdu{font-family:'Jameel Noori Nastaleeq',serif;direction:rtl;line-height:2}
+    .urdu {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  line-height: 2;
+}
    header{padding:8px 10px !important;}
 header img{width:55px !important;height:auto !important;}
 header h1{font-size:24px !important;margin:2px 0 !important;}
