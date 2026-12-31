@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Tarjuma-tul-Quran - KANZ-UL-ILM Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Class 9 - Tarjuma-tul-Quran</h1>
+<p>Notes | Videos | MCQs | <span class="urdu">ترجمۃ القرآن</span></p>
+</header>
+
+<section id="chapters" style="padding:30px 15px;display:flex;flex-wrap:wrap;gap:15px;justify-content:center;"></section>
+
+<a class="btn" href="class9.html">← Back to Class 9</a>
+
+<script>
+const surahs = [
+"سورۃ مریم","سورۃ طٰہٰ","سورۃ الانبیاء","سورۃ الحج",
+"سورۃ الفرقان","سورۃ الشعراء","سورۃ النمل","سورۃ القصص",
+"سورۃ العنکبوت","سورۃ الروم","سورۃ لقمان","سورۃ السجدہ",
+"سورۃ سبا","سورۃ فاطر","سورۃ یٰسٓ","سورۃ الصافات",
+"سورۃ صٓ","سورۃ الاحقاف"
+];
+
+let html = '';
+
+surahs.forEach(function(title, i) {
+  const n = i + 1;
+  html += '<div class="unit"><h2>Surah ' + n + '</h2>' +
+    '<p class="urdu">' + title + '</p>' +
+    '<a class="smallbtn" href="lesson.html?subject=quran9&unit=' + n + '">Tarjuma <span class="urdu">ترجمہ</span></a>' +
+    '<a class="smallbtn" href="exercise.html?subject=quran9&unit=' + n + '">Exercise <span class="urdu">مشق</span></a>' +
+    '<a class="smallbtn" href="mcqs.html?subject=quran9&unit=' + n + '">MCQs</a></div>';
+});
+
+document.getElementById('chapters').innerHTML = html;
+</script>
+<script src="app.js"></script>
+</body>
+</html>

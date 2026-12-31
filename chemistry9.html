@@ -4,50 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Class 9 Chemistry - KANZ-UL-ILM Digital</title>
-<style>
-    @import url("https://cdn.jsdelivr.net/npm/urdu-fonts@1.5.10/fonts.min.css");
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6fb;text-align:center;}
-header{background:#0b2a5b;color:white;padding:25px 15px;border-bottom:4px solid #d4af37;}
-header h1{margin:0;font-size:32px;}
-header p{color:#d4af37;font-weight:bold;}
-.subject{background:white;color:#0b2a5b;width:150px;padding:25px 10px;border-radius:15px;border-top:5px solid #d4af37;box-shadow:0 4px 12px rgba(0,0,0,0.15);font-size:20px;font-weight:bold;cursor:pointer;}
-.subject:hover{background:#0b2a5b;color:white;}
-.urdu{font-family:'Jameel-Noori.N','Jameel Noori Nastaleeq',serif;font-size:21px;font-weight:normal;line-height:2;}
-.btn{display:inline-block;background:#0b2a5b;color:white;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:20px;}
-.unit{background:white;width:250px;padding:20px;border-radius:15px;border-top:5px solid #d4af37;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
-.unit h2{color:#0b2a5b;margin:0 0 15px;}
-.smallbtn{display:inline-block;background:#0b2a5b;color:white;padding:10px 20px;margin:5px;border-radius:25px;text-decoration:none;font-weight:bold;}
-.smallbtn:hover{background:#d4af37;color:#0b2a5b;}
-.smallbtn .urdu{font-size:18px;line-height:1;}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
 <h1>Class 9 - Chemistry</h1>
 <p>Notes | Videos | MCQs | <span class="urdu">کیمیا</span></p>
+<p>
+<button class="smallbtn" onclick="setMedium('en')">English Medium</button>
+<button class="smallbtn urdu" onclick="setMedium('ur')">اردو میڈیم</button>
+</p>
 </header>
 
-<section style="padding:30px 15px;display:flex;flex-wrap:wrap;gap:15px;justify-content:center;">
-
-<div class="unit"><h2>Unit 1</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 2</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 3</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 4</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 5</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 6</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 7</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-<div class="unit"><h2>Unit 8</h2><a class="smallbtn" href="#">Lesson <span class="urdu">سبق</span></a><a class="smallbtn" href="#">Exercise <span class="urdu">مشق</span></a></div>
-
-</section>
+<section id="chapters" style="padding:30px 15px;display:flex;flex-wrap:wrap;gap:15px;justify-content:center;"></section>
 
 <a class="btn" href="class9.html">← Back to Class 9</a>
 
+<script>
+function setMedium(m) {
+  localStorage.setItem('medium', m);
+  location.reload();
+}
+
+const medium = localStorage.getItem('medium') || 'en';
+
+const chapters = [
+["States of Matter and Phase Changes","مادے کی حالتیں اور فیز تبدیلیاں"],
+["Atomic Structure","ایٹمی ساخت"],
+["Chemical Bonding","کیمیائی بانڈنگ"],
+["Stoichiometry","اسٹوکیومیٹری"],
+["Energetics","توانائیات"],
+["Equilibria","توازن"],
+["Acid Base Chemistry","تیزاب اساس کیمیا"],
+["Periodic Table and Periodicity","پیریاڈک ٹیبل اور پیریاڈیسٹی"],
+["Group Properties and Elements","گروپ خصوصیات اور عناصر"],
+["Environmental Chemistry","ماحولیاتی کیمیا"],
+["Hydrocarbons","ہائیڈروکاربن"],
+["Empirical Data Collection and Analysis","تجرباتی ڈیٹا جمع کرنا اور تجزیہ"],
+["Laboratory and Practical Skills","لیبارٹری اور عملی مہارتیں"]
+];
+
+let html = '';
+
+chapters.forEach(function(title, i) {
+  const n = i + 1;
+  const name = medium === 'ur'
+    ? '<p class="urdu">' + title[1] + '</p>'
+    : '<p>' + title[0] + '</p>';
+
+  html += '<div class="unit"><h2>Chapter ' + n + '</h2>' + name +
+    '<a class="smallbtn" href="lesson.html?subject=chemistry9&unit=' + n + '&medium=' + medium + '">Lesson <span class="urdu">سبق</span></a>' +
+    '<a class="smallbtn" href="exercise.html?subject=chemistry9&unit=' + n + '&medium=' + medium + '">Exercise <span class="urdu">مشق</span></a>' +
+    '<a class="smallbtn" href="mcqs.html?subject=chemistry9&unit=' + n + '&medium=' + medium + '">MCQs</a></div>';
+});
+
+document.getElementById('chapters').innerHTML = html;
+</script>
+<script src="app.js"></script>
+</body>
 </html>
