@@ -59,3 +59,24 @@ document.querySelectorAll('button[onclick*="setMedium"]').forEach(function(btn) 
     btn.classList.add('active-medium');
   }
 });
+// Subject pages se exercise/mcqs/lesson par subject bhejna
+(function(){
+  const page = location.pathname.split('/').pop().replace('.html','');
+  if(!/(9|10|11|12)$/.test(page)) return;
+  document.querySelectorAll('a[href*="exercise.html"],a[href*="mcqs.html"],a[href*="lesson.html"]').forEach(a=>{
+    const u = new URL(a.getAttribute('href'), location.href);
+    u.searchParams.set('subject', page);
+    a.href = u.pathname.split('/').pop() + '?' + u.searchParams.toString();
+  });
+})();
+// Urdu ke darmiyan English alfaaz ki tartib theek rakhna
+(function(){
+  const urduChar = /[\u0600-\u06FF]/;
+  const latinRun = /[A-Za-z][A-Za-z0-9+#.\-]*(?: [A-Za-z][A-Za-z0-9+#.\-]*)*/g;
+  document.querySelectorAll('h1,h2,h3,h4,p,li,a,span,button,td').forEach(el=>{
+    if(el.children.length) return;
+    if(!urduChar.test(el.textContent)) return;
+    el.setAttribute('dir','rtl');
+    el.innerHTML = el.textContent.replace(latinRun, m => '<bdi>' + m + '</bdi>');
+  });
+})();
