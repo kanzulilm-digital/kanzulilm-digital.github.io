@@ -3,53 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 9 English - KANZ-UL-ILM Digital</title>
+<title>Lesson - KANZ-UL-ILM Digital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#001638">
 </head>
 <body>
-
 <header>
-<h1>Class 9 - English</h1>
-<p>Notes | Videos | MCQs | <span class="urdu">انگریزی</span></p>
+<h1 id="subjectTitle">Class 9</h1>
+<p>Notes | Videos | MCQs | <span class="urdu" id="subjectUrdu"></span></p>
 </header>
-
 <section style="padding:8px 15px;">
 <div class="lessonbox">
 <h2 id="title"></h2>
-<div class="video" id="videoBox">▶ Video Lecture Will Play Here</div>
-<h3>Important Words</h3>
-<div id="words"></div>
-<h3>Summary</h3>
-<p id="summary"></p>
-<h3>Questions / Answers</h3>
-<div id="questions"></div>
+<div id="lesson"></div>
 <p style="text-align:center;">
 <a class="smallbtn" id="exerciseBtn" href="#">Exercise</a>
 <a class="smallbtn" id="mcqBtn" href="#">MCQs Test</a>
 </p>
 </div>
 </section>
-
-<a class="btn" href="english9.html">← Back to English</a>
+<a class="btn" id="backBtn" href="class9.html">← Back</a>
 <script>document.addEventListener('contextmenu',e=>e.preventDefault());</script>
-<script src="data/english9.js"></script>
 <script>
-const unit = new URLSearchParams(location.search).get('unit') || 1;
-const d = ENGLISH9[unit] || ENGLISH9[1];
-document.getElementById('title').innerText = 'Unit ' + unit + ' - ' + d.title;
-document.getElementById('summary').innerText = d.summary;
-document.getElementById('words').innerHTML = d.words.map(w =>
-  '<p><b>' + w[0] + '</b> - <span class="urdu">' + w[1] + '</span></p>').join('');
-document.getElementById('questions').innerHTML = d.questions.map((q,i) =>
-  '<p><b>Q' + (i+1) + ':</b> ' + q[0] + '</p><p><b>Ans:</b> ' + q[1] + '</p>').join('');
-if (d.video) {
-  document.getElementById('videoBox').innerHTML =
-  '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + d.video + '?rel=0" frameborder="0" allowfullscreen></iframe>';
-}
-document.getElementById('mcqBtn').href = 'mcqs.html?unit=' + unit;
-document.getElementById('exerciseBtn').href = 'exercise.html?unit=' + unit;
+const q = new URLSearchParams(location.search);
+const subject = q.get('subject') || 'english9';
+const unit = q.get('unit') || 1;
+const medium = q.get('medium') || '';
+const NAMES = {english9:['English','انگریزی'],urdu9:['Urdu','اردو'],math9:['Mathematics','ریاضی'],physics9:['Physics','طبیعیات'],chemistry9:['Chemistry','کیمیا'],biology9:['Biology','حیاتیات'],computer9:['Computer','کمپیوٹر'],islamiyat9:['Islamiyat','اسلامیات'],quran9:['Quran','قرآن']};
+const nm = NAMES[subject] || [subject,''];
+document.getElementById('subjectTitle').innerText = 'Class 9 - ' + nm[0];
+document.getElementById('subjectUrdu').innerText = nm[1];
+document.getElementById('title').innerText = 'Unit ' + unit;
+document.getElementById('backBtn').href = subject + '.html' + (medium ? '?medium=' + medium : '');
+document.getElementById('backBtn').innerText = '← Back to ' + nm[0];
+document.getElementById('exerciseBtn').href = 'exercise.html?subject=' + subject + '&unit=' + unit + (medium ? '&medium=' + medium : '');
+document.getElementById('mcqBtn').href = 'mcqs.html?subject=' + subject + '&unit=' + unit + (medium ? '&medium=' + medium : '');
+const s = document.createElement('script');
+s.src = 'data/' + subject + '.js';
+s.onload = function(){
+  const DATA = window[subject.toUpperCase()] || {};
+  const d = DATA[unit];
+  if(d && d.title) document.getElementById('title').innerText = d.title;
+  document.getElementById('lesson').innerHTML =
+    (d && d.lesson) ? d.lesson : '<p>Lesson will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+s.onerror = function(){
+  document.getElementById('lesson').innerHTML = '<p>Lesson will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+document.body.appendChild(s);
 </script>
 <script src="app.js"></script>
 </body>
