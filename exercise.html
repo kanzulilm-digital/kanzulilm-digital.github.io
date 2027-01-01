@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 9 English - KANZ-UL-ILM Digital</title>
+<title>Exercise - KANZ-UL-ILM Digital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#001638">
 </head>
 <body>
-
 <header>
-<h1>Class 9 - English</h1>
-<p>Notes | Videos | MCQs | <span class="urdu">انگریزی</span></p>
+<h1 id="subjectTitle">Class 9</h1>
+<p>Notes | Videos | MCQs | <span class="urdu" id="subjectUrdu"></span></p>
 </header>
-
 <section style="padding:8px 15px;">
 <div class="lessonbox">
 <h2 id="title"></h2>
@@ -25,19 +23,33 @@
 </p>
 </div>
 </section>
-
-<a class="btn" href="english9.html">← Back to English</a>
+<a class="btn" id="backBtn" href="class9.html">← Back</a>
 <script>document.addEventListener('contextmenu',e=>e.preventDefault());</script>
-<script src="data/english9.js"></script>
 <script>
-const unit = new URLSearchParams(location.search).get('unit') || 1;
-const d = ENGLISH9[unit] || ENGLISH9[1];
+const q = new URLSearchParams(location.search);
+const subject = q.get('subject') || 'english9';
+const unit = q.get('unit') || 1;
+const NAMES = {english9:['English','انگریزی'],urdu9:['Urdu','اردو'],math9:['Mathematics','ریاضی'],physics9:['Physics','طبیعیات'],chemistry9:['Chemistry','کیمیا'],biology9:['Biology','حیاتیات'],computer9:['Computer','کمپیوٹر'],islamiyat9:['Islamiyat','اسلامیات'],pakstudies9:['Pakistan Studies','مطالعہ پاکستان'],quran9:['Quran','قرآن']};
+const nm = NAMES[subject] || [subject,''];
+document.getElementById('subjectTitle').innerText = 'Class 9 - ' + nm[0];
+document.getElementById('subjectUrdu').innerText = nm[1];
 document.getElementById('title').innerText = 'Unit ' + unit + ' - Exercise';
-document.getElementById('exercise').innerHTML = d.exercise.length ?
-  d.exercise.map((q,i) => '<p><b>Q' + (i+1) + ':</b> ' + q[0] + '</p><p><b>Ans:</b> ' + q[1] + '</p>').join('') :
-  '<p>Exercise material will be uploaded soon.</p>';
-document.getElementById('lessonBtn').href = 'lesson.html?unit=' + unit;
-document.getElementById('mcqBtn').href = 'mcqs.html?unit=' + unit;
+document.getElementById('backBtn').href = subject + '.html';
+document.getElementById('backBtn').innerText = '← Back to ' + nm[0];
+document.getElementById('lessonBtn').href = 'lesson.html?subject=' + subject + '&unit=' + unit;
+document.getElementById('mcqBtn').href = 'mcqs.html?subject=' + subject + '&unit=' + unit;
+const s = document.createElement('script');
+s.src = 'data/' + subject + '.js';
+s.onload = function(){
+  const DATA = window[subject.toUpperCase()] || {};
+  const d = DATA[unit];
+  document.getElementById('exercise').innerHTML =
+    (d && d.exercise) ? d.exercise : '<p>Exercise will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+s.onerror = function(){
+  document.getElementById('exercise').innerHTML = '<p>Exercise will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+document.body.appendChild(s);
 </script>
 <script src="app.js"></script>
 </body>
