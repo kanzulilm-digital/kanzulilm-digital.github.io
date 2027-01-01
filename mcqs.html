@@ -3,48 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 9 English - KANZ-UL-ILM Digital</title>
+<title>MCQs Test - KANZ-UL-ILM Digital</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#001638">
 </head>
 <body>
-
 <header>
-<h1>Class 9 - English</h1>
-<p>Notes | Videos | MCQs | <span class="urdu">انگریزی</span></p>
+<h1 id="subjectTitle">Class 9</h1>
+<p>Notes | Videos | MCQs | <span class="urdu" id="subjectUrdu"></span></p>
 </header>
-
 <section style="padding:8px 15px;">
 <div class="lessonbox">
 <h2 id="title"></h2>
 <div id="mcqs"></div>
-<p style="text-align:center;"><button class="smallbtn" onclick="check()">Check Result</button></p>
-<h3 id="result" style="text-align:center;"></h3>
+<p style="text-align:center;">
+<button class="smallbtn" onclick="check()">Check Result</button>
+</p>
+<p id="result" style="text-align:center;font-weight:bold;"></p>
+<p style="text-align:center;">
+<a class="smallbtn" id="lessonBtn" href="#">Lesson</a>
+<a class="smallbtn" id="exerciseBtn" href="#">Exercise</a>
+</p>
 </div>
 </section>
-
-<a class="btn" href="english9.html">← Back to English</a>
+<a class="btn" id="backBtn" href="class9.html">← Back</a>
 <script>document.addEventListener('contextmenu',e=>e.preventDefault());</script>
-
-<script src="data/english9.js"></script>
 <script>
-const unit = new URLSearchParams(location.search).get('unit') || 1;
-const d = ENGLISH9[unit] || ENGLISH9[1];
+const q = new URLSearchParams(location.search);
+const subject = q.get('subject') || 'english9';
+const unit = q.get('unit') || 1;
+const NAMES = {english9:['English','انگریزی'],urdu9:['Urdu','اردو'],math9:['Mathematics','ریاضی'],physics9:['Physics','طبیعیات'],chemistry9:['Chemistry','کیمیا'],biology9:['Biology','حیاتیات'],computer9:['Computer','کمپیوٹر'],islamiyat9:['Islamiyat','اسلامیات'],pakstudies9:['Pakistan Studies','مطالعہ پاکستان'],quran9:['Quran','قرآن']};
+const nm = NAMES[subject] || [subject,''];
+document.getElementById('subjectTitle').innerText = 'Class 9 - ' + nm[0];
+document.getElementById('subjectUrdu').innerText = nm[1];
 document.getElementById('title').innerText = 'Unit ' + unit + ' - MCQs Test';
-document.getElementById('mcqs').innerHTML = d.mcqs.length ?
-  d.mcqs.map((m,i) =>
-    '<p><b>Q' + (i+1) + '. ' + m[0] + '</b></p>' +
-    m[1].map((opt,j) => {
-      const text = /[\u0600-\u06FF]/.test(opt) ? '<span class="urdu">' + opt + '</span>' : opt;
-      return '<label><input type="radio" name="q' + i + '" value="' + (j === m[2] ? 1 : 0) + '"> ' + text + '</label>';
-    }).join('')
-  ).join('') :
-  '<p>MCQs will be uploaded soon.</p>';
+document.getElementById('backBtn').href = subject + '.html';
+document.getElementById('backBtn').innerText = '← Back to ' + nm[0];
+document.getElementById('lessonBtn').href = 'lesson.html?subject=' + subject + '&unit=' + unit;
+document.getElementById('exerciseBtn').href = 'exercise.html?subject=' + subject + '&unit=' + unit;
+let total = 0;
+const s = document.createElement('script');
+s.src = 'data/' + subject + '.js';
+s.onload = function(){
+  const DATA = window[subject.toUpperCase()] || {};
+  const d = DATA[unit];
+  total = (d && d.mcqs) ? d.mcqs.length : 0;
+  document.getElementById('mcqs').innerHTML = total ?
+    d.mcqs.map((m,i) =>
+      '<p><b>Q' + (i+1) + '. ' + m[0] + '</b></p>' +
+      m[1].map((opt,j) => {
+        const text = /[\u0600-\u06FF]/.test(opt) ? '<span class="urdu">' + opt + '</span>' : opt;
+        return '<label><input type="radio" name="q' + i + '" value="' + (j === m[2] ? 1 : 0) + '"> ' + text + '</label><br>';
+      }).join('')
+    ).join('') :
+    '<p>MCQs will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+s.onerror = function(){
+  document.getElementById('mcqs').innerHTML = '<p>MCQs will be uploaded soon. <span class="urdu">مواد جلد آ رہا ہے۔</span></p>';
+};
+document.body.appendChild(s);
 function check(){
-  let s = 0;
-  document.querySelectorAll('input:checked').forEach(a => s += Number(a.value));
-  document.getElementById('result').innerText = 'Your Score: ' + s + ' / ' + d.mcqs.length;
+  let sc = 0;
+  document.querySelectorAll('input:checked').forEach(a => sc += Number(a.value));
+  document.getElementById('result').innerText = 'Your Score: ' + sc + ' / ' + total;
 }
 </script>
 <script src="app.js"></script>
