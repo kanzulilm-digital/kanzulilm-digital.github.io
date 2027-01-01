@@ -29,9 +29,11 @@
 const q = new URLSearchParams(location.search);
 const subject = q.get('subject') || 'english9';
 const unit = q.get('unit') || 1;
-const NAMES = {english9:['English','انگریزی'],urdu9:['Urdu','اردو'],math9:['Mathematics','ریاضی'],physics9:['Physics','طبیعیات'],chemistry9:['Chemistry','کیمیا'],biology9:['Biology','حیاتیات'],computer9:['Computer','کمپیوٹر'],islamiyat9:['Islamiyat','اسلامیات'],pakstudies9:['Pakistan Studies','مطالعہ پاکستان'],quran9:['Quran','قرآن']};
-const nm = NAMES[subject] || [subject,''];
-document.getElementById('subjectTitle').innerText = 'Class 9 - ' + nm[0];
+const NAMES = {english:['English','انگریزی'],urdu:['Urdu','اردو'],math:['Mathematics','ریاضی'],physics:['Physics','طبیعیات'],chemistry:['Chemistry','کیمیا'],biology:['Biology','حیاتیات'],computer:['Computer','کمپیوٹر'],islamiyat:['Islamiyat','اسلامیات'],quran:['Quran','قرآن']};
+const base = subject.replace(/\d+$/,'');
+const classNum = (subject.match(/\d+$/) || [''])[0];
+const nm = NAMES[base] || [subject,''];
+document.getElementById('subjectTitle').innerText = 'Class ' + classNum + ' - ' + nm[0];
 document.getElementById('subjectUrdu').innerText = nm[1];
 document.getElementById('title').innerText = 'Unit ' + unit + ' - Exercise';
 document.getElementById('backBtn').href = subject + '.html';
